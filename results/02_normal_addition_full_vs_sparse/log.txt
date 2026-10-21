@@ -1,0 +1,20 @@
+Scaling: 3 Gaussian clusters in 500-D, K*=8, pyramid K=8, 3 pyramid seeds (times in seconds)
+     N | full build  full FW full total | sp build  sp Dijk sp total scipy Dijk | degree  median    p95 spearman  10-NN multi-edge
+(timed code equals compute(): full True, sparse True)
+   250 |       0.03     0.06       0.09 |     0.04     0.44     0.48      0.013 |   40.9   1.007  1.034   0.9558  0.987      0.884
+   500 |       0.10     0.25       0.35 |     0.14     2.33     2.47      0.063 |   49.8   1.012  1.058   0.9603  0.987      0.920
+  1000 |       0.40     1.22       1.61 |     0.51    10.76    11.28      0.287 |   58.9   1.012  1.070   0.9505  0.989      0.947
+  2000 |       1.43     6.14       7.57 |     1.87    48.71    50.58      1.267 |   68.5   1.015  1.099   0.9652  0.986      0.961
+sanity over all N: finite True, sparse never shorter than full True, your dijkstra equals scipy True
+
+Accuracy of sparse against full (3 pyramid seeds; ratio = sparse / full path length)
+dataset                     K*     N |  full s sparse s | degree multi-edge  exact  median    p95    max spearman  10-NN disparity
+Swiss roll (3-D)             8  1000 |    1.60    11.51 |   56.2      0.863  0.164   1.031  1.113  2.267   0.9963  0.975    0.0017
+Swiss roll (3-D)             2  1000 |    1.57    12.70 |   56.0      0.992  0.520   1.000  1.069  1.693   0.9978  1.000    0.0021
+Gaussian clusters (500-D)    8  1000 |    1.59    11.05 |   58.9      0.947  0.273   1.012  1.070  2.635   0.9505  0.989    0.0001
+Gaussian clusters (500-D)    2  1000 |    1.60    11.25 |   58.8      0.976  0.323   1.009  1.025  2.183   0.9560  0.998    0.0001
+Digits (64-D)                8  1797 |    5.84    42.05 |   68.0      0.902  0.210   1.073  1.254  2.672   0.9549  0.987    0.0173
+Digits (64-D)                2  1797 |    5.88    47.64 |   67.7      0.984  0.415   1.021  1.198  2.725   0.9711  1.000    0.0147
+sanity: finite True, sparse never shorter than full True
+
+Tables and figures written to /Users/mohannedelalfy/Desktop/Master-Thesis/results/02_normal_addition_full_vs_sparse
